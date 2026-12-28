@@ -25,4 +25,10 @@ urlpatterns = [
         views.top_economical_bowlers,
         name="top_economical_bowlers"
     ),
+
+    path(
+        "",
+        views.dashboard,
+        name="dashboard"
+    ),
 ]

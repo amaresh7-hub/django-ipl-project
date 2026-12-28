@@ -1,7 +1,7 @@
 from django.shortcuts import render
 
 from django.http import JsonResponse
-from django.db.models import Count, Sum, F, ExpressionWrapper, FloatField
+from django.db.models import Count, Sum, F, Q, ExpressionWrapper, FloatField
 
 from .models import Match, Delivery
 # Create your views here.
@@ -77,7 +77,10 @@ def top_economical_bowlers(request):
             runs_conceded=Sum(
                 F("total_runs") - F("bye_runs") - F("legbye_runs") - F("penalty_runs")
             ),
-            legal_balls=Count("id") - Sum("wide_runs") - Sum("noball_runs")
+            legal_balls=Count(
+                "id",
+                filter=Q(wide_runs=0, noball_runs=0)
+            )
         )
         .filter(legal_balls__gt=0)
         .annotate(
@@ -92,3 +95,7 @@ def top_economical_bowlers(request):
     data = list(bowlers)
 
     return JsonResponse(data, safe=False)
+
+
+def dashboard(request):
+    return render(request, "ipl/dashboard.html")
