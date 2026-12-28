@@ -6,6 +6,7 @@ from django.db.models import Count, Sum, F, Q, ExpressionWrapper, FloatField
 from .models import Match, Delivery
 # Create your views here.
 
+
 def matches_per_year(request):
 
     matches = (
