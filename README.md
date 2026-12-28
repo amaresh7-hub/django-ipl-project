@@ -1,46 +1,92 @@
-# IPL Data Analytics Dashboard
+# IPL Analytics Dashboard
 
-A Django-based IPL Data Analytics Dashboard that analyzes match and ball-by-ball delivery data from 2008 to 2017. The project uses Django ORM for database queries and Highcharts for interactive data visualization.
+A web-based IPL Data Analytics Dashboard built using **Python, Django, SQLite, JavaScript, and Highcharts**.
+
+The project analyzes IPL match and ball-by-ball datasets to generate meaningful statistics and interactive visualizations.
+
+## Features
+
+The dashboard provides four major visualizations:
+
+### 1. Matches Per Year
+- Displays the total number of IPL matches played in each season.
+- Uses a column chart.
+
+### 2. Team Wins Across Seasons
+- Displays the number of matches won by each team across all IPL seasons.
+- Uses a stacked column chart.
+- Each team is represented by a different colour.
+
+### 3. Extra Runs Conceded
+- Displays the total extra runs conceded by each bowling team during IPL 2016.
+- Uses a pie chart.
+
+### 4. Top 10 Economical Bowlers
+- Displays the top 10 economical bowlers during IPL 2015.
+- Uses a column chart.
 
 ## Tech Stack
 
-- **Backend:** Python, Django
-- **Database:** SQLite
-- **Frontend:** HTML, CSS, JavaScript
-- **Data Visualization:** Highcharts
-- **Data Source:** IPL Matches and Deliveries CSV datasets
+| Technology | Purpose |
+|---|---|
+| Python | Backend programming |
+| Django | Web framework |
+| SQLite | Database |
+| HTML | Page structure |
+| CSS | Styling and responsive design |
+| JavaScript | API data handling |
+| Highcharts | Data visualization |
 
 ## Project Structure
 
 ```text
 django-ipl-project/
+│
 ├── config/
+│   ├── settings.py
+│   ├── urls.py
+│   └── ...
+│
 ├── ipl/
-│   ├── management/commands/
-│   │   └── import_ipl.py
 │   ├── migrations/
-│   ├── static/ipl/
-│   │   ├── css/
-│   │   └── js/
-│   ├── templates/ipl/
+│   │
+│   ├── management/
+│   │   └── commands/
+│   │       └── import_ipl.py
+│   │
+│   ├── templates/
+│   │   └── ipl/
+│   │       ├── base.html
+│   │       ├── matches_per_year.html
+│   │       ├── team_wins.html
+│   │       ├── extra_runs.html
+│   │       └── economical_bowlers.html
+│   │
+│   ├── static/
+│   │   └── ipl/
+│   │       ├── css/
+│   │       │   └── dashboard.css
+│   │       │
+│   │       └── js/
+│   │           ├── matches_per_year.js
+│   │           ├── team_wins.js
+│   │           ├── extra_runs.js
+│   │           └── economical_bowlers.js
+│   │
 │   ├── models.py
 │   ├── views.py
-│   └── urls.py
+│   ├── urls.py
+│   └── page_urls.py
+│
 ├── data/
 │   ├── matches.csv
 │   └── deliveries.csv
+│
 ├── manage.py
 ├── requirements.txt
+├── .gitignore
 └── README.md
 ```
-
-## Features
-
-1. Number of IPL matches played per season.
-2. Number of matches won by each team per season.
-3. Extra runs conceded by each bowling team in 2016.
-4. Top 10 economical bowlers in 2015.
-5. Interactive Highcharts dashboard.
 
 ## Installation and Setup
 
@@ -55,7 +101,20 @@ cd django-ipl-project
 
 ```bash
 python3 -m venv .venv
+```
+
+Activate it:
+
+**Linux / macOS:**
+
+```bash
 source .venv/bin/activate
+```
+
+**Windows:**
+
+```bash
+.venv\Scripts\activate
 ```
 
 ### 3. Install dependencies
@@ -64,61 +123,94 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 4. Add the dataset
+### 4. Add the IPL datasets
 
-Place the following files inside the `data/` directory:
+Place the following CSV files inside the `data/` directory:
 
-- matches.csv
-- deliveries.csv
+- `matches.csv`
+- `deliveries.csv`
 
 ### 5. Apply migrations
 
 ```bash
+python manage.py makemigrations
 python manage.py migrate
 ```
 
-### 6. Import IPL data
+### 6. Import IPL datasets
+
+Run the custom Django management command:
 
 ```bash
 python manage.py import_ipl
 ```
 
-### 7. Start the development server
+This imports the match and delivery records into the database using bulk database operations and atomic transactions.
+
+### 7. Run the development server
 
 ```bash
 python manage.py runserver
 ```
 
-Open:
+Open the dashboard:
 
-http://127.0.0.1:8000/api/
+```text
+http://127.0.0.1:8000/
+```
+
+## Dashboard Pages
+
+| Dashboard | URL |
+|---|---|
+| Matches Per Year | `/dashboard/matches-per-year/` |
+| Team Wins | `/dashboard/team-wins/` |
+| Extra Runs | `/dashboard/extra-runs/` |
+| Economical Bowlers | `/dashboard/economical-bowlers/` |
 
 ## API Endpoints
 
+The project provides four JSON API endpoints.
+
 | Endpoint | Description |
 |---|---|
-| `/api/matches_per_year/` | Matches per IPL season |
-| `/api/matches_won_by_team/` | Team-wise wins per season |
-| `/api/extra_runs_conceded/` | Extra runs conceded in 2016 |
+| `/api/matches_per_year/` | Number of matches per IPL season |
+| `/api/matches_won_by_team/` | Matches won by each team per season |
+| `/api/extra_runs_conceded/` | Extra runs conceded by each team in 2016 |
 | `/api/top_economical_bowlers/` | Top 10 economical bowlers in 2015 |
 
 ## Database Models
 
-- **Match:** Stores match-level information.
-- **Delivery:** Stores ball-by-ball information and references Match through a ForeignKey.
+The project uses two main Django models:
 
-## Key Django Concepts Used
+**Match**
+- Stores IPL match information.
+- Includes season, teams, venue, winner, and match results.
+
+**Delivery**
+- Stores ball-by-ball delivery information.
+- Includes batsman, bowler, runs, extras, and dismissal details.
+- Uses a ForeignKey relationship with the Match model.
+
+Relationship:
+
+```text
+Match (One) -------- (Many) Delivery
+```
+
+## Django Concepts Used
 
 - Django Models and ORM
-- ForeignKey relationships
 - Database migrations
-- Custom management commands
-- Bulk database insertion
-- Database transactions using `transaction.atomic()`
+- ForeignKey relationships
+- QuerySet filtering
 - Aggregation using `Count()` and `Sum()`
-- Query expressions using `F()`
-- JSON APIs
+- Grouping using `values()` and `annotate()`
+- Custom management commands
+- Bulk database operations
+- Database transactions
+- JSON responses
+- Django URL routing
+- Template inheritance
+- Static files
 
-## Dashboard
-
-The dashboard uses Highcharts to display the IPL analytics through interactive visualizations.

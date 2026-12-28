@@ -1,0 +1,28 @@
+
+{% extends 'ipl/base.html' %}
+{% load static %}
+
+{% block title %}
+Extra Runs | IPL Analytics
+{% endblock %}
+
+
+{% block content %}
+
+<section class="page-heading">
+    <h2>Extra Runs Conceded</h2>
+    <p>Explore the extra runs conceded by each bowling team in IPL 2016.</p>
+</section>
+
+<section class="chart-card">
+    <div id="extras-chart"></div>
+</section>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script src="{% static 'ipl/js/extra_runs.js' %}"></script>
+
+{% endblock %}

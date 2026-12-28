@@ -1,5 +1,6 @@
 from django.urls import path
 from . import views
+from django.shortcuts import redirect
 
 urlpatterns = [
     path(
@@ -25,10 +26,6 @@ urlpatterns = [
         views.top_economical_bowlers,
         name="top_economical_bowlers"
     ),
+    path("", lambda request: redirect("matches_per_year_page")),
 
-    path(
-        "",
-        views.dashboard,
-        name="dashboard"
-    ),
 ]

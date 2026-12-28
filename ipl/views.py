@@ -99,3 +99,33 @@ def top_economical_bowlers(request):
 
 def dashboard(request):
     return render(request, "ipl/dashboard.html")
+
+
+
+
+def matches_per_year_page(request):
+    return render(
+        request,
+        "ipl/matches_per_year.html"
+    )
+
+
+def team_wins_page(request):
+    return render(
+        request,
+        "ipl/team_wins.html"
+    )
+
+
+def extra_runs_page(request):
+    return render(
+        request,
+        "ipl/extra_runs.html"
+    )
+
+
+def economical_bowlers_page(request):
+    return render(
+        request,
+        "ipl/economical_bowlers.html"
+    )
