@@ -1,184 +1,174 @@
-
 /* =================================
    GENERAL PAGE STYLING
 ================================= */
 
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 body {
-    margin: 0;
-    padding: 25px;
-    font-family: Arial, sans-serif;
-    background-color: #f1f5f9;
-    color: #1e293b;
+  margin: 0;
+  padding: 25px;
+  font-family: Arial, sans-serif;
+  background-color: #f1f5f9;
+  color: #1e293b;
 }
-
 
 /* =================================
    HEADER
 ================================= */
 
 header {
-    background-color: #ffffff;
-    padding: 25px;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
-    text-align: center;
+  background-color: #ffffff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+  text-align: center;
 }
 
 header h1 {
-    margin: 0 0 25px;
-    font-size: 28px;
-    color: #1e293b;
+  margin: 0 0 25px;
+  font-size: 28px;
+  color: #1e293b;
 }
-
 
 /* =================================
    NAVIGATION LINKS
 ================================= */
 
 nav {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 nav a {
-    display: inline-block;
-    padding: 12px 22px;
-    text-decoration: none;
-    color: #334155;
-    background-color: #f8fafc;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 600;
-    transition: all 0.2s ease;
+  display: inline-block;
+  padding: 12px 22px;
+  text-decoration: none;
+  color: #334155;
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s ease;
 }
 
 /* Hover effect */
 
 nav a:hover {
-    background-color: #dbeafe;
-    color: #1d4ed8;
-    border-color: #93c5fd;
-    transform: translateY(-2px);
+  background-color: #dbeafe;
+  color: #1d4ed8;
+  border-color: #93c5fd;
+  transform: translateY(-2px);
 }
 
 /* Active link */
 
 nav a.active {
-    background-color: #2563eb;
-    color: #ffffff;
-    border-color: #2563eb;
+  background-color: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
 }
-
 
 /* =================================
    MAIN CONTENT
 ================================= */
 
 main {
-    max-width: 1400px;
-    margin: 30px auto;
+  max-width: 1400px;
+  margin: 30px auto;
 }
-
 
 /* =================================
    PAGE HEADING
 ================================= */
 
 .page-heading {
-    margin-bottom: 20px;
+  margin-bottom: 20px;
 }
 
 .page-heading h2 {
-    margin: 0 0 8px;
-    font-size: 24px;
-    color: #1e293b;
+  margin: 0 0 8px;
+  font-size: 24px;
+  color: #1e293b;
 }
 
 .page-heading p {
-    margin: 0;
-    color: #64748b;
-    font-size: 14px;
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
 }
-
 
 /* =================================
    CHART CONTAINER
 ================================= */
 
 .chart-card {
-    background-color: #ffffff;
-    padding: 25px;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+  background-color: #ffffff;
+  padding: 25px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
 }
 
 #matches-chart,
 #wins-chart,
 #extras-chart,
 #economy-chart {
-    width: 100%;
+  width: 100%;
 }
-
 
 /* =================================
    FOOTER
 ================================= */
 
 footer {
-    margin-top: 30px;
-    padding: 15px;
-    text-align: center;
-    color: #64748b;
-    font-size: 13px;
+  margin-top: 30px;
+  padding: 15px;
+  text-align: center;
+  color: #64748b;
+  font-size: 13px;
 }
-
 
 /* =================================
    RESPONSIVE DESIGN
 ================================= */
 
 @media (max-width: 768px) {
+  body {
+    padding: 12px;
+  }
 
-    body {
-        padding: 12px;
-    }
+  header {
+    padding: 18px;
+  }
 
-    header {
-        padding: 18px;
-    }
+  header h1 {
+    font-size: 22px;
+  }
 
-    header h1 {
-        font-size: 22px;
-    }
+  nav {
+    gap: 8px;
+  }
 
-    nav {
-        gap: 8px;
-    }
+  nav a {
+    padding: 10px 13px;
+    font-size: 12px;
+  }
 
-    nav a {
-        padding: 10px 13px;
-        font-size: 12px;
-    }
+  main {
+    margin-top: 20px;
+  }
 
-    main {
-        margin-top: 20px;
-    }
+  .chart-card {
+    padding: 12px;
+  }
 
-    .chart-card {
-        padding: 12px;
-    }
-
-    .page-heading h2 {
-        font-size: 21px;
-    }
-
+  .page-heading h2 {
+    font-size: 21px;
+  }
 }

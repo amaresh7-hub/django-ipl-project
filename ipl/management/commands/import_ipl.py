@@ -1,4 +1,3 @@
-
 import csv
 from datetime import date
 
@@ -6,11 +5,10 @@ from django.conf import settings
 from django.core.management.base import BaseCommand
 from django.db import transaction
 
-from ipl.models import Match, Delivery
+from ipl.models import Delivery, Match
 
 
 class Command(BaseCommand):
-
     help = "Import IPL matches and deliveries from CSV files"
 
     def handle(self, *args, **kwargs):
@@ -19,7 +17,6 @@ class Command(BaseCommand):
         deliveries_file = settings.BASE_DIR / "data" / "deliveries.csv"
 
         with transaction.atomic():
-
             # Remove old records before importing again.
             Match.objects.all().delete()
 
@@ -69,9 +66,7 @@ class Command(BaseCommand):
             deliveries = []
             total_deliveries = 0
 
-            with open(
-                deliveries_file, newline="", encoding="utf-8"
-            ) as file:
+            with open(deliveries_file, newline="", encoding="utf-8") as file:
                 reader = csv.DictReader(file)
 
                 for row in reader:
@@ -104,8 +99,7 @@ class Command(BaseCommand):
                     # Insert records in batches of 5000.
                     if len(deliveries) == 5000:
                         Delivery.objects.bulk_create(
-                            deliveries,
-                            batch_size=5000
+                            deliveries, batch_size=5000
                         )
 
                         total_deliveries += len(deliveries)
@@ -113,16 +107,11 @@ class Command(BaseCommand):
 
             # Insert the remaining records.
             if deliveries:
-                Delivery.objects.bulk_create(
-                    deliveries,
-                    batch_size=5000
-                )
+                Delivery.objects.bulk_create(deliveries, batch_size=5000)
                 total_deliveries += len(deliveries)
 
             self.stdout.write(
-                self.style.SUCCESS(
-                    f"Imported {total_deliveries} deliveries."
-                )
+                self.style.SUCCESS(f"Imported {total_deliveries} deliveries.")
             )
 
         self.stdout.write(

@@ -1,24 +1,16 @@
-{% extends 'ipl/base.html' %}
-{% load static %}
-
-{% block title %}
-Matches Per Year
-{% endblock %}
-
-{% block content %}
+{% extends 'ipl/base.html' %} {% load static %} {% block title %} Matches Per
+Year {% endblock %} {% block content %}
 
 <section class="page-heading">
-    <h2>Matches Per Year</h2>
-    <p>Explore the number of matches played in each IPL season.</p>
+  <h2>Matches Per Year</h2>
+  <p>Explore the number of matches played in each IPL season.</p>
 </section>
 
 <section class="chart-card">
-    <div id="matches-chart"></div>
+  <div id="matches-chart"></div>
 </section>
 
-{% endblock %}
-
-{% block scripts %}
+{% endblock %} {% block scripts %}
 
 <script src="{% static 'ipl/js/matches_per_year.js' %}"></script>
 
